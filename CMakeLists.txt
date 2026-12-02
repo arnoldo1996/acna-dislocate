@@ -40,10 +40,15 @@ juce_add_plugin(DISLOCATE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     COPY_PLUGIN_AFTER_BUILD   FALSE
     PLUGIN_MANUFACTURER_CODE  Acna
-    PLUGIN_CODE               Dlct
+    PLUGIN_CODE               AcDl
     FORMATS                   VST3 Standalone
-    PRODUCT_NAME              "DISLOCATE")
-
+    PRODUCT_NAME              "ACNA DISLOCATE"
+    DESCRIPTION "Granular manipulation, spectral warping and rhythmic disruption"
+    PLUGIN_CATEGORY "Fx"
+    VST3_CATEGORIES "Fx"
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    )
 target_sources(DISLOCATE PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginProcessor.h

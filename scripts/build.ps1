@@ -83,8 +83,8 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host ""
 Write-Host "Build complete." -ForegroundColor Green
-Write-Host "  VST3       : $buildPath\DISLOCATE_artefacts\$Config\VST3\DISLOCATE.vst3"
-Write-Host "  Standalone : $buildPath\DISLOCATE_artefacts\$Config\Standalone\DISLOCATE.exe"
+Write-Host "  VST3       : $buildPath\DISLOCATE_artefacts\$Config\VST3\ACNA DISLOCATE.vst3"
+Write-Host "  Standalone : $buildPath\DISLOCATE_artefacts\$Config\Standalone\ACNA DISLOCATE.exe"
 
 if ($Tests) {
     Write-Host "  DSP test   : $buildPath\DislocateDspTest_artefacts\$Config\DislocateDspTest.exe"

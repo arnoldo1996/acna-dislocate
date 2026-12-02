@@ -1,4 +1,4 @@
-# DISLOCATE
+# ACNA DISLOCATE
 
 **ACNA Audio - Granular manipulation, spectral warping, rhythmic disruption.**
 
@@ -266,8 +266,9 @@ Keyboard `1`-`4` switches pages when the editor has keyboard focus, and `Ctrl+Z`
 undo and redo curve edits. The environment hooks used to reproduce the README images are listed
 under [Documentation screenshots](#documentation-screenshots).
 
-Design language: near-black industrial panels, lime primary accent, teal secondary, red for
-destructive stages, mono readouts, colour-coded lanes.
+Design language: Brand System V1 obsidian and carbon panels, restrained copper, dark crimson
+as the product secondary, mono readouts and colour-coded lanes. Ctrl+Shift+T cycles Light,
+Dark and Technical environments.
 
 ---
 

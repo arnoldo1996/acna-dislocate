@@ -1,5 +1,6 @@
 #include "Presets.h"
 
+#include "AcnaUserPaths.h"
 #include "Parameters.h"
 #include "dsp/ModulationEngine.h"
 
@@ -317,15 +318,7 @@ const std::vector<Preset>& factoryPresets()
 
 juce::File getUserPresetDirectory()
 {
-    auto directory = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory)
-                         .getChildFile ("ACNA Audio")
-                         .getChildFile ("DISLOCATE")
-                         .getChildFile ("Presets");
-
-    if (! directory.isDirectory())
-        directory.createDirectory();
-
-    return directory;
+    return acna::userpaths::presets ("DISLOCATE");
 }
 
 juce::String sanitisePresetName (const juce::String& name)

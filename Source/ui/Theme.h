@@ -1,16 +1,17 @@
-#pragma once
+﻿#pragma once
 
 #include <juce_gui_basics/juce_gui_basics.h>
+#include "AcnaBrandTheme.h"
 
 namespace acna::theme
 {
 
-inline const juce::Colour bg       { 0xff08090b };
-inline const juce::Colour panel    { 0xff101216 };
-inline const juce::Colour panelAlt { 0xff171a1f };
-inline const juce::Colour stroke   { 0xff272b33 };
-inline const juce::Colour text     { 0xffd9dee6 };
-inline const juce::Colour textDim  { 0xff7b8494 };
+inline  juce::Colour bg       { 0xff08090b };
+inline  juce::Colour panel    { 0xff101216 };
+inline  juce::Colour panelAlt { 0xff171a1f };
+inline  juce::Colour stroke   { 0xff272b33 };
+inline  juce::Colour text     { 0xffd9dee6 };
+inline  juce::Colour textDim  { 0xff7b8494 };
 inline const juce::Colour accent   { 0xffc8ff3d };
 inline const juce::Colour accent2  { 0xff3fe0d0 };
 inline const juce::Colour danger   { 0xffff5b3d };
@@ -65,4 +66,26 @@ inline void drawGrid (juce::Graphics& g, juce::Rectangle<float> area, int divisi
     }
 }
 
+
+inline void refreshBrandPalette()
+{
+    const auto& p = acna::brandtheme::palette();
+    bg = p.background;
+    panel = p.surface;
+    panelAlt = p.surfaceAlt;
+    stroke = p.border;
+    text = p.text;
+    textDim = p.textMuted;
+}
+
+inline struct BrandThemeInit
+{
+    BrandThemeInit()
+    {
+        acna::brandtheme::initProduct (acna::brandtheme::Product::Dislocate);
+        refreshBrandPalette();
+        acna::brandtheme::addListener ([] { refreshBrandPalette(); });
+    }
+} brandThemeInit;
 } // namespace acna::theme
+

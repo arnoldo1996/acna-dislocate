@@ -23,8 +23,8 @@ $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot
 $releaseDir = Join-Path $root "build\DISLOCATE_artefacts\Release"
-$vst3Dir = Join-Path $releaseDir "VST3\DISLOCATE.vst3"
-$standaloneExe = Join-Path $releaseDir "Standalone\DISLOCATE.exe"
+$vst3Dir = Join-Path $releaseDir "VST3\ACNA DISLOCATE.vst3"
+$standaloneExe = Join-Path $releaseDir "Standalone\ACNA DISLOCATE.exe"
 $distDir = Join-Path $root "dist"
 $issFile = Join-Path $root "installer\DISLOCATE.iss"
 
@@ -52,17 +52,17 @@ function New-PortableZip {
     if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
     New-Item -ItemType Directory -Path (Join-Path $stage "VST3") -Force | Out-Null
 
-    Copy-Item $vst3Dir (Join-Path $stage "VST3\DISLOCATE.vst3") -Recurse -Force
-    Copy-Item $standaloneExe (Join-Path $stage "DISLOCATE.exe") -Force
+    Copy-Item $vst3Dir (Join-Path $stage "VST3\ACNA DISLOCATE.vst3") -Recurse -Force
+    Copy-Item $standaloneExe (Join-Path $stage "ACNA DISLOCATE.exe") -Force
     Copy-Item (Join-Path $root "README.md") $stage -Force
 
     @"
 DISLOCATE $Version - portable package
 
-1. Copy the folder  VST3\DISLOCATE.vst3  to:
-   C:\Program Files\Common Files\VST3\DISLOCATE.vst3
+1. Copy the folder  VST3\ACNA DISLOCATE.vst3  to:
+   C:\Program Files\Common Files\VST3\ACNA DISLOCATE.vst3
 
-2. Run DISLOCATE.exe for the standalone application.
+2. Run ACNA DISLOCATE.exe for the standalone application.
 
 No registry entries, no uninstaller.
 "@ | Set-Content (Join-Path $stage "INSTALL.txt") -Encoding ASCII
@@ -116,7 +116,7 @@ if ($iscc) {
         throw "Inno Setup failed with exit code $LASTEXITCODE"
     }
 
-    $setup = Join-Path $distDir "DISLOCATE-Setup-$Version.exe"
+    $setup = Join-Path $distDir "ACNA-DISLOCATE-Setup-$Version.exe"
 
     if (-not (Test-Path $setup)) {
         throw "Installer was not produced at $setup"
@@ -129,7 +129,7 @@ if ($iscc) {
     Write-Host "  $setup"
     Write-Host "  SHA256 $hash"
     Write-Host ""
-    Write-Host "VST3 destination: C:\Program Files\Common Files\VST3\DISLOCATE.vst3"
+    Write-Host "VST3 destination: C:\Program Files\Common Files\VST3\ACNA DISLOCATE.vst3"
 }
 else {
     Write-Warning "Inno Setup 6 not found - producing a portable package instead."

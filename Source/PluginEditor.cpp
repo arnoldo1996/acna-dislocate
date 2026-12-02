@@ -1,5 +1,6 @@
-#include "PluginEditor.h"
+﻿#include "PluginEditor.h"
 
+#include "AcnaBrand.h"
 #include "ui/Theme.h"
 
 #include <cstdlib>
@@ -116,11 +117,10 @@ void DislocateAudioProcessorEditor::paint (juce::Graphics& g)
     // wordmark
     g.setColour (acna::theme::text);
     g.setFont (acna::theme::ui (27.0f, true).withExtraKerningFactor (0.16f));
-    g.drawText ("DISLOCATE", 18, 6, 320, 34, juce::Justification::centredLeft, false);
+    g.drawText ("ACNA DISLOCATE", 18, 6, 420, 34, juce::Justification::centredLeft, false);
 
-    g.setColour (acna::theme::accent);
-    g.setFont (acna::theme::mono (9.0f, true).withExtraKerningFactor (0.24f));
-    g.drawText ("ACNA AUDIO", 20, 39, 200, 12, juce::Justification::centredLeft, false);
+    acna::brand::drawLockup (g, { 20.0f, 38.0f, 200.0f, 13.0f },
+                             acna::theme::text, acna::theme::accent, true);
 
     g.setColour (acna::theme::textDim);
     g.setFont (acna::theme::mono (8.5f).withExtraKerningFactor (0.12f));
@@ -165,6 +165,12 @@ void DislocateAudioProcessorEditor::resized()
 
 bool DislocateAudioProcessorEditor::keyPressed (const juce::KeyPress& key)
 {
+    if (acna::brandtheme::handleThemeKey (key))
+    {
+        repaint();
+        return true;
+    }
+
     if (key.getModifiers().isCommandDown())
     {
         const auto code = key.getKeyCode();
@@ -210,3 +216,4 @@ void DislocateAudioProcessorEditor::timerCallback()
 
     statusLabel.setText (status, juce::dontSendNotification);
 }
+
